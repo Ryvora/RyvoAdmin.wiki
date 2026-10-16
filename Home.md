@@ -28,6 +28,28 @@ RyvoAdmin expects a modern executor that provides:
 | `gethui()` | Parents the GUI under a protected container |
 | `setclipboard` | Used by `copypos` / `copycframe` |
 
+### Custom source
+
+Every module is fetched from a single base URL, stored as `source` in the default config. The default is:
+
+```
+https://raw.githubusercontent.com/Ryvora/RyvoAdmin/refs/heads/main/src/
+```
+
+To load the whole kit from somewhere else (for example your own fork or a mirror), change that value inside `loadstring.luau`:
+
+```lua
+config.source = config.source or "https://raw.githubusercontent.com/YourName/RyvoAdmin/refs/heads/main/src/"
+```
+
+Or set it before the loader runs - any value already present in `genv.Ryvora__RyvoAdminConfig` is preserved:
+
+```lua
+local genv = (type(getgenv) == "function") and getgenv() or _G
+genv.Ryvora__RyvoAdminConfig = { source = "https://raw.githubusercontent.com/YourName/RyvoAdmin/refs/heads/main/src/" }
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Ryvora/RyvoAdmin/refs/heads/main/loadstring.luau"))()
+```
+
 ## Using the Console
 
 - Click the round button (top-left by default) to open the command box.
