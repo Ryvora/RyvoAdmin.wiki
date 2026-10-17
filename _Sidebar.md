@@ -6,6 +6,8 @@
 - [[walkspeed]]
 - [[copypos]]
 - [[desync]]
+- [[rspy]]
+- [[dex]]
 - [[help]]
 
 ---
